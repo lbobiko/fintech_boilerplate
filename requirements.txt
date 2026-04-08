@@ -4,3 +4,5 @@ pydantic-settings
 sqlalchemy
 aiosqlite
 httpx
+greenlet
+email-validator
