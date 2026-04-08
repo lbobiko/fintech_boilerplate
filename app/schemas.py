@@ -1,5 +1,13 @@
-from pydantic import BaseModel, EmailStr, Field, ConfigDict
 from enum import Enum
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
+
+
+class TransactionStatus(str, Enum):
+    pending = "pending"
+    success = "success"
+    failed = "failed"
 
 
 class UserCreate(BaseModel):
@@ -13,7 +21,6 @@ class UserRead(BaseModel):
     stripe_customer_id: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
-
 
 
 class TransactionCreate(BaseModel):
@@ -30,7 +37,17 @@ class TransactionRead(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
-class TransactionStatus(str, Enum):
-    pending = "pending"
-    success = "success"
-    failed = "failed"
+
+class StripePaymentIntentRequest(BaseModel):
+    amount: int = Field(gt=0)
+    currency: str = "usd"
+
+
+class StripePaymentIntentResponse(BaseModel):
+    id: str | None = None
+    status: str | None = None
+    client_secret: str | None = None
+
+
+class AiraloPackageResponse(BaseModel):
+    data: Any | None = None
